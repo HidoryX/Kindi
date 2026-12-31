@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Semantic tokens bound to CSS custom properties for instant light/dark swap */
+  --color-bg: var(--kindi-bg);
+  --color-surface: var(--kindi-surface);
+  --color-surface-alt: var(--kindi-surface-alt);
+  --color-border: var(--kindi-border);
+  --color-text: var(--kindi-text);
+  --color-muted: var(--kindi-muted);
+  --color-primary: var(--kindi-primary);
+  --color-primary-hover: var(--kindi-primary-hover);
+  --color-primary-shadow: var(--kindi-primary-shadow);
+  --color-primary-soft: var(--kindi-primary-soft);
+  --color-primary-fg: var(--kindi-primary-fg);
+  --color-teal: var(--kindi-teal);
+  --color-xp: var(--kindi-xp);
+  --color-xp-soft: var(--kindi-xp-soft);
+  --color-xp-fg: var(--kindi-xp-fg);
+  --color-streak: var(--kindi-streak);
+  --color-streak-soft: var(--kindi-streak-soft);
+  --color-danger: var(--kindi-danger);
+  --color-danger-soft: var(--kindi-danger-soft);
+  --color-danger-shadow: var(--kindi-danger-shadow);
+  --color-success: var(--kindi-success);
+  --color-success-soft: var(--kindi-success-soft);
+}
+
+/* 1. Selva Luminosa (Modo Claro) */
+:root {
+  color-scheme: light;
+  --kindi-bg: #f8faf7;
+  --kindi-surface: #ffffff;
+  --kindi-surface-alt: #f0f5ef;
+  --kindi-border: #dce5dc;
+  --kindi-text: #11211b;
+  --kindi-muted: #5a6f66;
+  --kindi-primary: #059669;
+  --kindi-primary-hover: #047857;
+  --kindi-primary-shadow: #047857;
+  --kindi-primary-soft: #ecfdf5;
+  --kindi-primary-fg: #ffffff;
+  --kindi-teal: #0d9488;
+  --kindi-xp: #d97706;
+  --kindi-xp-soft: #fef3c7;
+  --kindi-xp-fg: #b45309;
+  --kindi-streak: #ea580c;
+  --kindi-streak-soft: #ffedd5;
+  --kindi-danger: #e11d48;
+  --kindi-danger-soft: #ffe4e6;
+  --kindi-danger-shadow: #be123c;
+  --kindi-success: #10b981;
+  --kindi-success-soft: #d1fae5;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 3. Noche Amazónica (Modo Oscuro) */
+.dark {
+  color-scheme: dark;
+  --kindi-bg: #091714;
+  --kindi-surface: #112621;
+  --kindi-surface-alt: #16322b;
+  --kindi-border: #1e3a34;
+  --kindi-text: #ecfdf5;
+  --kindi-muted: #8fb0a6;
+  --kindi-primary: #10b981;
+  --kindi-primary-hover: #34d399;
+  --kindi-primary-shadow: #059669;
+  --kindi-primary-soft: #13382f;
+  --kindi-primary-fg: #052019;
+  --kindi-teal: #14b8a6;
+  --kindi-xp: #f59e0b;
+  --kindi-xp-soft: #3b2809;
+  --kindi-xp-fg: #fbbf24;
+  --kindi-streak: #fb923c;
+  --kindi-streak-soft: #3c1f0b;
+  --kindi-danger: #f43f5e;
+  --kindi-danger-soft: #3f1320;
+  --kindi-danger-shadow: #be123c;
+  --kindi-success: #10b981;
+  --kindi-success-soft: #123b2e;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--kindi-bg);
+    color: var(--kindi-text);
+    font-family: var(--font-body);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Evita zoom automático en inputs en iOS/Android WebView */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Botón táctil 3D estilo app nativa */
+.btn-tactile {
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  box-shadow: 0 4px 0 0 var(--kindi-primary-shadow);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--kindi-primary-shadow);
+}
+
+.btn-tactile-danger {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: 0 4px 0 0 var(--kindi-danger-shadow);
+}
+
+.btn-tactile-danger:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--kindi-danger-shadow);
+}
+
+.btn-tactile-surface {
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
+  box-shadow: 0 3px 0 0 var(--kindi-border);
+}
+
+.btn-tactile-surface:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--kindi-border);
+}
+
+/* Ocultar scrollbars en carruseles de chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.25s ease-out both;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 30px), 100dvh, 0) rotate(720deg);
+    opacity: 0;
+  }
+}

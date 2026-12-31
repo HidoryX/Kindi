@@ -1,94 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Kindi - Aprende el idioma Inga con la comunidad">
-  <meta name="theme-color" content="#0F172A">
-  <title>Kindi — Aprende Inga</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
-  <link rel="apple-touch-icon" href="assets/logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-  <div id="app">
-    <!-- Splash Screen -->
-    <div id="splash-screen">
-      <div class="splash__logo">
-        <img src="assets/logo.jpg" alt="Kindi" class="splash__logo-img">
-        <h1 class="splash__title">Kindi</h1>
-        <p class="splash__subtitle" data-i18n="splash_subtitle">Aprende Inga con tu comunidad</p>
-      </div>
-      <button id="btn-start" class="btn btn--primary btn--lg" data-i18n="splash_start">Comenzar</button>
-    </div>
-
-    <!-- Main App Content -->
-    <div id="app-content" style="display:none">
-      <!-- Top Header Bar -->
-      <header id="app-header">
-        <div class="header__left">
-          <img src="assets/logo.jpg" alt="Kindi" class="header__logo">
-        </div>
-        <div class="header__stats">
-          <div class="stat-badge stat-badge--xp" id="header-xp">
-            <span class="stat-badge__icon">⚡</span>
-            <span class="stat-badge__value" id="xp-value">0</span>
-          </div>
-          <div class="stat-badge stat-badge--streak" id="header-streak">
-            <span class="stat-badge__icon">🔥</span>
-            <span class="stat-badge__value" id="streak-value">0</span>
-          </div>
-          <div class="stat-badge stat-badge--hearts" id="header-hearts">
-            <span class="stat-badge__icon">❤️</span>
-            <span class="stat-badge__value" id="hearts-value">5</span>
-          </div>
-        </div>
-      </header>
-
-      <!-- Dynamic Content Area -->
-      <main id="main-content"></main>
-
-      <!-- Bottom Navigation -->
-      <nav id="bottom-nav">
-        <button class="nav-btn nav-btn--active" data-route="lessons" id="nav-lessons">
-          <span class="nav-btn__icon">📚</span>
-          <span class="nav-btn__label" data-i18n="nav_lessons">Lecciones</span>
-        </button>
-        <button class="nav-btn" data-route="community" id="nav-community">
-          <span class="nav-btn__icon">🌍</span>
-          <span class="nav-btn__label" data-i18n="nav_community">Comunidad</span>
-        </button>
-        <button class="nav-btn" data-route="dictionary" id="nav-dictionary">
-          <span class="nav-btn__icon">📖</span>
-          <span class="nav-btn__label" data-i18n="nav_dictionary">Diccionario</span>
-        </button>
-        <button class="nav-btn" data-route="profile" id="nav-profile">
-          <span class="nav-btn__icon">👤</span>
-          <span class="nav-btn__label" data-i18n="nav_profile">Perfil</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- Toast Container -->
-    <div id="toast-container"></div>
-
-    <!-- Modal Overlay -->
-    <div id="modal-overlay" class="modal-overlay" style="display:none">
-      <div class="modal-content glass-card" id="modal-content"></div>
-    </div>
-  </div>
-
-  <!-- Scripts in correct load order -->
-  <script src="js/data.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/gamification.js"></script>
-  <script src="js/lessons.js"></script>
-  <script src="js/exercises.js"></script>
-  <script src="js/community.js"></script>
-  <script src="js/dictionary.js"></script>
-  <script src="js/profile.js"></script>
-  <script src="js/app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="description" content="Kindi — Aprende el idioma Inga con tu comunidad" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <link rel="apple-touch-icon" href="/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Kindi — Aprende Inga</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('kindi_v2_theme');
+          var pref = raw || 'system';
+          var isDark =
+            pref === 'dark' ||
+            (pref === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', isDark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#091714' : '#059669');
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
